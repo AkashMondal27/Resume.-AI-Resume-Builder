@@ -22,6 +22,8 @@ const templates = [
     name: "Minimal",
     preview: "Ultra-clean design that puts your content front and center"
   },
+  
+
 ];
 
 const TemplateSelector = ({ selectedTemplate, onChange }) => {
