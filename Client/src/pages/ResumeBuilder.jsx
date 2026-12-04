@@ -100,13 +100,13 @@
 //                                       disabled={activeSectionIndex ===sections.length - 1}>
 //                                  Next
 //                                   <ChevronRight className=' size-4'/>      
-                                           
+
 //                             </button>
 
 //                         </div>
 
 //                        </div>
-                       
+
 //                        {/* Form Content */}
 //                        <div className=' space-y-6'>
 //                             {activeSection.id === 'personal' && (
@@ -146,6 +146,7 @@ import ResumePreview from '../components/ResumePreview';
 import TemplateSelector from '../components/TemplateSelector';
 import ColorPicker from '../components/ColorPicker';
 import ProfessionalSummaryForm from '../components/ProfessionalSummary';
+import ExperienceForm from '../components/ExperienceForm';
 
 const ResumeBuilder = () => {
   const { resumeId } = useParams();
@@ -218,14 +219,14 @@ const ResumeBuilder = () => {
               <div className="flex justify-between items-center mb-6 border-b border-gray-300 pb-2">
 
                 {/* Template Selector & Color Picker   */}
-               <div className='flex  items-center gap-2'>
-                <TemplateSelector selectedTemplate={resumeData.template}
-                            onChange={(template) => setResumeData(prev => ({ ...prev, template }))}/>
+                <div className='flex  items-center gap-2'>
+                  <TemplateSelector selectedTemplate={resumeData.template}
+                    onChange={(template) => setResumeData(prev => ({ ...prev, template }))} />
 
-              <ColorPicker selectedColor={resumeData.accent_color}
-                        onChange={(color) => setResumeData(prev => ({ ...prev, accent_color: color }))} />
+                  <ColorPicker selectedColor={resumeData.accent_color}
+                    onChange={(color) => setResumeData(prev => ({ ...prev, accent_color: color }))} />
 
-               </div>
+                </div>
 
                 <div className="flex items-center gap-1">
                   {activeSectionIndex !== 0 && (
@@ -244,9 +245,8 @@ const ResumeBuilder = () => {
                     onClick={() =>
                       setActiveSectionIndex((prev) => Math.min(prev + 1, sections.length - 1))
                     }
-                    className={`flex items-center gap-1 p-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-all ${
-                      activeSectionIndex === sections.length - 1 ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
+                    className={`flex items-center gap-1 p-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-all ${activeSectionIndex === sections.length - 1 ? "opacity-50 cursor-not-allowed" : ""
+                      }`}
                     disabled={activeSectionIndex === sections.length - 1}
                   >
                     Next
@@ -268,12 +268,22 @@ const ResumeBuilder = () => {
                   />
                 )}
 
-                 {/* Section:2 - Professional Summary */}
+
+                {/* Section:2 - Professional Summary */}
+
                 {activeSection.id === 'summary' && (
                   <ProfessionalSummaryForm
                     data={resumeData.professional_summary}
                     onChange={(data) => setResumeData(prev => ({ ...prev, professional_summary: data }))}
                     setResumeData={setResumeData}
+                  />
+                )}
+
+                {/* Work Experience */}
+                {activeSection.id === 'experience' && (
+                  <ExperienceForm
+                    data={resumeData.experience}
+                    onChange={(data) => setResumeData(prev => ({ ...prev, experience: data }))}
                   />
                 )}
 
