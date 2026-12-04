@@ -1,7 +1,7 @@
 import { Briefcase, Plus, Trash2, Sparkles } from 'lucide-react'
 import React from 'react'
 
-const ExperienceForm = ({ data = [], onChange }) => {
+const ExperienceForm = ({ data , onChange }) => {
     const addExperience = () => {
         const newExperience = {
             company: "",
@@ -38,7 +38,10 @@ const ExperienceForm = ({ data = [], onChange }) => {
                 <button
                     type="button"
                     onClick={addExperience}
-                    className='flex items-center gap-2 px-3 py-1 text-sm bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors'>
+                    className='flex items-center gap-2 px-3 py-1 text-sm
+                               bg-orange-100 text-orange-700 rounded-lg
+                                hover:bg-orange-200 transition-colors
+                                '>
                     <Plus className="size-4" />
                     Add Experience
                 </button>
@@ -123,7 +126,8 @@ const ExperienceForm = ({ data = [], onChange }) => {
                                     value={experience.description || ""}
                                     onChange={(e) => updateExperience(index, "description", e.target.value)}
                                     rows={4}
-                                    className="w-full text-sm px-3 py-2 rounded-lg resize-none"
+                                    className="w-full text-sm px-3 py-2 rounded-lg resize-none border border-gray-400 
+                                                focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400"
                                     placeholder="Describe your key responsibilities and achievements..."
                                 />
                             </div>
