@@ -55,6 +55,7 @@ const Hero = () => {
                     <a href="#features" className="text-white">Features</a>
                     <a href="#testimonials" className="text-white">Testimonials</a>
                     <a href="#contact" className="text-white">Contact</a>
+                    <Link to="/login" className=' text-white'> Login</Link>
                     <button onClick={() => setMenuOpen(false)} className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-orange-600 hover:bg-orange-700 transition text-white rounded-md flex" >
                         X
                     </button>

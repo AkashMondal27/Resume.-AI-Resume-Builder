@@ -53,7 +53,7 @@ const SkillsForm = ({ data , onChange }) => {
            bg-orange-200  rounded-lg hover:bg-orange-300
             transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Plus className="size-4" /> Add<br class="block sm:hidden" /> Skills
+          <Plus className="size-4" /> Add
         </button>
       </div>
 
