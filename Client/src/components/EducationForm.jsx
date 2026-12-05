@@ -37,7 +37,8 @@ const EducationForm = ({ data, onChange }) => {
                 <button
                     type="button"
                     onClick={addEducation}
-                    className='flex items-center gap-2 px-3 py-1 text-sm bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors'>
+                    className='flex items-center gap-2 px-3 py-1 text-sm bg-orange-100
+                         text-orange-700 rounded-lg hover:bg-orange-200 transition-colors'>
                     <Plus className="size-4" />
                     Add Education
                 </button>
