@@ -140,7 +140,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom';
 import { dummyResumeData } from '../assets/assets';
-import { ArrowLeftIcon, Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, User } from 'lucide-react';
+import { ArrowLeftIcon, Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOffIcon, FileText, FolderIcon, GraduationCap, Share2, Share2Icon, Sparkles, User } from 'lucide-react';
 import PersonalInfoForm from '../components/PersonalInfoForm';
 import ResumePreview from '../components/ResumePreview';
 import TemplateSelector from '../components/TemplateSelector';
@@ -192,6 +192,30 @@ const ResumeBuilder = () => {
 
   const progressWidth = `${(activeSectionIndex * 100) / (sections.length - 1)}%`;
 
+  // Public private and download resume 
+
+  const changeResumeVisibility = async () => {
+    setResumeData({ ...resumeData, public: !resumeData.public })
+  }
+
+  const handleShare = () => {
+    const frontendUrl = window.location.href.split('/app/')[0];
+    const resumeUrl = frontendUrl + '/view/' + resumeId;
+
+    if (navigator.share) {
+      navigator.share({ url: resumeUrl, text: "My Resume", })
+    } else {
+      alert('Share not supported on this browser.')
+    }
+  }
+
+  const downloadResume = () => {
+    window.print();
+  }
+
+
+
+
   return (
     <div>
       <div className="max-w-7xl mx-auto px-4 py-6">
@@ -206,7 +230,10 @@ const ResumeBuilder = () => {
 
       <div className="max-w-7xl mx-auto px-4 pb-8">
         <div className="grid lg:grid-cols-12 gap-12">
-          {/* Left panel - form */}
+
+          {/* --------------------------------------------------
+                         Left panel - form
+          ----------------------------------------------------- */}
           <div className="relative lg:col-span-5 rounded-lg overflow-hidden">
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-4">
               {/* Progress bar */}
@@ -307,22 +334,71 @@ const ResumeBuilder = () => {
                 )}
 
 
-           {/* Skill Section */}
+                {/* Skill Section */}
                 {activeSection.id === 'skills' && (
                   <SkillsForm
                     data={resumeData.skills}
                     onChange={(data) => setResumeData(prev => ({ ...prev, skills: data }))}
                   />
                 )}
-
-
-
               </div>
+
+
+              <button type="button"
+                onClick={() =>
+                  setActiveSectionIndex((prev) => Math.min(prev + 1, sections.length - 1))
+                }
+                className='bg-gradient-to-br from-orange-100 to-orange-200 ring-orange-300
+                                text-orange-600 ring hover:ring-orange-400 *:transition-all
+                                rounded-md px-6 py-2 mt-6 text-sm '>
+                Save Changes
+              </button>
             </div>
           </div>
 
-          {/* Right panel - preview */}
+
+
+          {/* ----------------------------------------------------------------
+                            Right panel - preview 
+          -------------------------------------------------------------------- */}
           <div className="lg:col-span-7 max-lg:mt-6">
+            {/* button  */}
+            <div className='relative w-full'>
+              <div className='absolute bottom-3 left-0 right-0
+                              flex items-center justify-end gap-2'>
+                {
+                  resumeData.public && (
+                    <button onClick={handleShare}
+                      className='flex items-center p-2 px-4 gap-2 text-xs 
+                                            bg-gradient-to-br from-blue-100 to-blue-200 
+                                            text-blue-600 rounded-lg ring-blue-300 
+                                            hover:ring transition-colors'>
+                      <Share2Icon className='size-4' />
+                      Share
+                    </button>
+                  )
+                }
+
+                <button onClick={changeResumeVisibility}
+                   className=' flex  items-center p-2 px-4 gap-2 text-xs bg-gradient-to-br from-purple-100 to-purple-200
+                                         text-purple-600 ring-purple-300 rounded-lg hover:ring transition-colors'>
+                  {resumeData.public ? (<EyeIcon className='size-4' />) : (<EyeOffIcon className='size-4' />)}
+                  {resumeData.public ? "Public" : "Private"}
+                </button>
+
+                <button onClick={downloadResume}
+                   className='flex items-center gap-2 px-6 py-2 text-xs 
+                                        bg-gradient-to-br from-orange-100 to-orange-200
+                                        text-orange-600 rounded-lg ring-orange-300 
+                                        hover:ring transition-colors'>
+                  <DownloadIcon className='size-4' />
+                  Download
+                </button>
+
+              </div>
+            </div>
+
+
             <ResumePreview
               data={resumeData}
               template={resumeData.template}

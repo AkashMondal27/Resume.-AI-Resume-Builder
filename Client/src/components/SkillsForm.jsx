@@ -34,7 +34,7 @@ const SkillsForm = ({ data , onChange }) => {
         </p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex tems-center gap-2">
         <input
           type="text"
           placeholder="Enter a skill (e.g., JavaScript, Project Management)"
@@ -49,7 +49,7 @@ const SkillsForm = ({ data , onChange }) => {
           type="button"
           onClick={addSkill}
           disabled={!newSkill.trim()}
-          className="flex items-center gap-2 px-4 py-2 text-sm text-orange-700
+          className="h-10 shrink-0 flex items-center gap-2 px-4 py-2 text-sm text-orange-700
            bg-orange-200  rounded-lg hover:bg-orange-300
             transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
