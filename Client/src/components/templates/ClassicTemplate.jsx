@@ -300,7 +300,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
                                         {edu.degree} {edu.field && `in ${edu.field}`}
                                     </h3>
                                     <p className="text-xs sm:text-sm text-gray-700 break-words">{edu.institution}</p>
-                                    {edu.gpa && <p className="text-xs text-gray-600">GPA: {edu.gpa}</p>}
+                                    {edu.gpa && <p className="text-xs text-gray-600">GPA / Percentage: {edu.gpa}</p>}
                                 </div>
                                 <div className="text-xs sm:text-sm text-gray-600 shrink-0">
                                     <p>{formatDate(edu.graduation_date)}</p>
