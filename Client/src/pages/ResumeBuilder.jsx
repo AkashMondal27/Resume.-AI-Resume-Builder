@@ -374,7 +374,7 @@ const ResumeBuilder = () => {
                                             text-blue-600 rounded-lg ring-blue-300 
                                             hover:ring transition-colors'>
                       <Share2Icon className='size-4' />
-                      Share
+                      <span className="hidden sm:inline">Share</span>
                     </button>
                   )
                 }
@@ -383,7 +383,9 @@ const ResumeBuilder = () => {
                    className=' flex  items-center p-2 px-4 gap-2 text-xs bg-gradient-to-br from-purple-100 to-purple-200
                                          text-purple-600 ring-purple-300 rounded-lg hover:ring transition-colors'>
                   {resumeData.public ? (<EyeIcon className='size-4' />) : (<EyeOffIcon className='size-4' />)}
-                  {resumeData.public ? "Public" : "Private"}
+                  <span className="hidden sm:inline">
+                   {resumeData.public ? "Public" : "Private"}
+                  </span>
                 </button>
 
                 <button onClick={downloadResume}
@@ -392,7 +394,7 @@ const ResumeBuilder = () => {
                                         text-orange-600 rounded-lg ring-orange-300 
                                         hover:ring transition-colors'>
                   <DownloadIcon className='size-4' />
-                  Download
+                  <span className="hidden sm:inline">Download</span>
                 </button>
 
               </div>
