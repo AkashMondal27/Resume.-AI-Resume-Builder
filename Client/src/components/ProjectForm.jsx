@@ -40,7 +40,7 @@ const ProjectForm = ({ data , onChange }) => {
                          text-orange-700 rounded-lg hover:bg-orange-200 transition-colors">
            
           <Plus className="size-4" />
-          Add Project
+          Add <br class="block sm:hidden" />Project
         </button>
       </div>
 

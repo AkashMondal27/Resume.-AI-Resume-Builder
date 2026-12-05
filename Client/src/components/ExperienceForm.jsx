@@ -43,7 +43,7 @@ const ExperienceForm = ({ data , onChange }) => {
                                 hover:bg-orange-200 transition-colors
                                 '>
                     <Plus className="size-4" />
-                    Add Experience
+                    Add<br class="block sm:hidden" /> Experience
                 </button>
             </div>
 
