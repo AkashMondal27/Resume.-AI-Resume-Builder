@@ -16,8 +16,7 @@ const Hero = () => {
 
     return (
         <>
-            {/* <div className="min-h-screen pb-20"> */}
-            {/* <div className="min-h-screen w-full overflow-x-hidden border-x border-slate-200 pb-20 sm:border-x-0"> */}
+          
             <div className="min-h-0 lg:min-h-screen w-full overflow-x-hidden border-x border-slate-200 pb-10 lg:pb-20 sm:border-x-0">
                 {/* Navbar */}
                 <nav className="z-50 flex items-center justify-between w-full py-4 px-4 sm:px-6 lg:px-10 xl:px-16 text-sm">
@@ -67,14 +66,7 @@ const Hero = () => {
 
                     {/* Avatars + Stars */}
                     <div className="flex items-center mt-12 sm:mt-16 lg:mt-20">
-                        {/* <div className="flex -space-x-3 pr-3">
-                            <img src="?q=80&w=200" alt="user3" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]" />
-                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200" alt="user1" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-2" />
-                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200" alt="user2" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]" />
-                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]" />
-                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="user5" className="size-8 rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]" />
-                        </div> */}
-
+                       
                         <div className="flex -space-x-3 pr-3">
     <img
         src="https://media.licdn.com/dms/image/v2/D4E35AQH2GjaKu2nd8A/profile-framedphoto-shrink_800_800/B4EZq2IhIdKUAg-/0/1763992277883?e=1795248000&v=beta&t=ElIiVGesFpKGxAqvx24HpV4pxNtXkTqnkT8VbO9mi7w"
@@ -114,9 +106,7 @@ const Hero = () => {
                     </div>
 
                     {/* Headline + CTA */}
-                    {/* <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
-                        Land your dream job with <span className=" bg-gradient-to-r from-orange-700 to-orange-400 bg-clip-text text-transparent text-nowrap">AI -powered  </span>Resume.
-                    </h1> */}
+                    
 
                     <h1 className="mt-4 w-full max-w-5xl px-2 text-center text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl lg:text-7xl">
                         Land your dream job with{" "}
