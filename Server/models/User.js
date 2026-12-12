@@ -19,9 +19,9 @@ const UserSchema=new mongoose.Schema({
     }
 },{timestamps:true})
 
-UserSchema.methodS.comparePassword=function(password){
-  return bcrypt.compareSync(password , this.password)
-}
+// UserSchema.methodS.comparePassword=function(password){
+//   return bcrypt.compareSync(password , this.password)
+// }
 
 const User=mongoose.model("User" , UserSchema)
 export default User ;

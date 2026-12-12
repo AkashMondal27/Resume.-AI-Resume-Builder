@@ -30,7 +30,7 @@ export const registerUser=async (req,res) => {
             }
 
              //password hasing 
-            const hashedPassword= bcrypt.hash(password,10)
+            const hashedPassword= await bcrypt.hash(password,10)
 
             //Creaute new user 
             const newUser=await User.create({
@@ -111,6 +111,7 @@ export const loginUser = async (req, res) => {
   export const getUserById = async (req, res) => {
     try {
         const userId = req.userId
+
         const user = await User.findById(userId).select("-password")
         if (!user) {
             return res.status(400).json({ message: "user not found" })
