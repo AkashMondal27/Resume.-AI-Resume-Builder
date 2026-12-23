@@ -1,5 +1,6 @@
+import imagekit from "../configs/imageKit.js";
 import Resume from "../models/Resume";
-
+import fs from "fs";
  
 /*-------- ---------------------------
        Create new Resume 
@@ -102,7 +103,25 @@ import Resume from "../models/Resume";
         const{resumeId , resumeData,removeBackground}=req.body;
         const image=req.file;
 
+
         let resumeDataCopy=JSON.parse(resumeData);
+
+            if (image) {
+
+                const imageBufferData= fs.createReadStream(image.path)
+
+              const response = await imagekit.files.upload({
+                file: imageBufferData,
+                fileName: "file-name.jpg",
+                folder:"user-resumes",
+                transformation:{
+                pre:"pre-300 ,h-300,fo-face, z-0.75" + 
+                (removeBackground ?",e-bgremove": "")
+                }
+              });
+
+              resumeDataCopy.personal_info.image=response.url
+            }
 
         const resume=await Resume.findOneAndUpdate({userId, _id:resumeId}, resumeDataCopy,{new:true})
        
