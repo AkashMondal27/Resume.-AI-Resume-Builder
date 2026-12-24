@@ -53,7 +53,7 @@ const ResumeSchema=new mongoose.Schema({
            type:String,
            default:"" 
         },
-        Llinkedin:{
+        llinkedin:{
            type:String,
            default:"" 
         },
@@ -84,7 +84,7 @@ const ResumeSchema=new mongoose.Schema({
          institution:{type:String},
          degree:{type:String},
          field:{type:String},
-         graduation_dates:{type:String},
+         graduation_date:{type:String},
          gpa:{type:String},
         }
     ],
