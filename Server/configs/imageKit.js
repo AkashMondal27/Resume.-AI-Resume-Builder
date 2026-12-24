@@ -5,6 +5,5 @@ const imagekit = new ImageKit({
 });
 
 
-console.log(response);
 
 export default imagekit;

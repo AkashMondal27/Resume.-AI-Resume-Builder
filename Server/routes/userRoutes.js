@@ -1,6 +1,6 @@
 import express from "express";
-import { getUserById, getUserResumes, loginUser, registerUser } from "../controllers/userController";
-import isAuth from "../middlewares/authMiddleware";
+import { getUserById, getUserResumes, loginUser, registerUser } from "../controllers/userController.js";
+import isAuth from "../middlewares/authMiddleware.js";
 
 const userRouter=express.Router();
 
