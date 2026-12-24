@@ -1,7 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { useSelector } from 'react-redux'
+import { useSelector,useDispatch  } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+
 
 
 
@@ -51,11 +52,12 @@ const Hero = () => {
                             Get started
                         </button>
 
-
+                        {!user && (    
                         <Link to="/login"
                             className="hidden md:block px-6 py-2 border active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-orange-900" >
                             Login
                         </Link>
+                        )}
                     </div>
 
                     <button onClick={() => setMenuOpen(true)} className="md:hidden active:scale-90 transition" >
@@ -71,7 +73,7 @@ const Hero = () => {
                     <a href="#features" className="text-white">Features</a>
                     <a href="#testimonials" className="text-white">Testimonials</a>
                     <a href="#contact" className="text-white">Contact</a>
-                    <Link to="/login" className=' text-white'> Login</Link>
+                   {!user && ( <Link to="/login" className=' text-white'> Login</Link>)}
                     <button onClick={() => setMenuOpen(false)} className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-orange-600 hover:bg-orange-700 transition text-white rounded-md flex" >
                         X
                     </button>
