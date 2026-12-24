@@ -13,8 +13,10 @@ const authSlice = createSlice({
       state.user = action.payload.user;
     },
     logout: (state) => {
-      state.token = "";
+      // state.token = "";
+      state.token = null;
       state.user = null;
+      state.loading = false;
       localStorage.removeItem("token");
     },
     setLoading: (state, action) => {

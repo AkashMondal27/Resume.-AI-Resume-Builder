@@ -2,10 +2,18 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { User2Icon, LogOut } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { logout } from '../app/features/authSlice'
+
 
 const Navbar = () => {
-    const user = { name: "Akash Mondal" }
-    const navigate = useNavigate()
+    // const user = { name: "Akash Mondal" }
+    // const navigate = useNavigate()
+const user = useSelector((state) => state.auth.user)
+const dispatch = useDispatch()
+const navigate = useNavigate()
+
+
 
     const [showDropdown, setShowDropdown] = useState(false)
     const dropdownRef = useRef(null)
@@ -26,9 +34,15 @@ const Navbar = () => {
     }, [])
 
     // Logout function
-    const logoutUser = () => {
-        navigate("/")
-    }
+    // const logoutUser = () => {
+    //     navigate("/")
+    // }
+const logoutUser = () => {
+    dispatch(logout())
+    setShowDropdown(false)
+    navigate("/", { replace: true })
+}
+
 
     return (
         <div className="shadow bg-white">
