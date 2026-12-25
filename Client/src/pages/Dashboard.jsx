@@ -2,6 +2,7 @@ import { FilePenLineIcon, PencilIcon, PlusIcon, TrashIcon, UploadCloudIcon, XIco
 import React, { useEffect, useState } from 'react'
 import { dummyResumeData } from '../assets/assets.js'
 import { useNavigate } from 'react-router-dom'
+import heroImage from '../heroImage/heroImage.png'
 
 
 const Dashboard = () => {
@@ -61,10 +62,12 @@ const Dashboard = () => {
     <div>
       <div className='max-w-7xl mx-auto px-4 py-8'>
         <p className=' text-2xl font-medium mb-6 bg-gradient-to-r from-slate-600 to-slate-800
-                      bg-clip-text text-transparent sm:hidden'>
+                      bg-clip-text text-transparent'>
           Welcome, Akash Mondal
         </p>
-        <div className='flex gap-4'>
+        <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
+          <div className="flex-1 min-w-0">
+            <div className='flex gap-4'>
 
           {/* Createa new resume  */}
           <button onClick={() => setShowCreateResume(true)}
@@ -91,12 +94,14 @@ const Dashboard = () => {
 
             <p className='text-sm group-hover:text-purple-600 transition-all duration-300'>Upload Existing</p>
           </button>
-        </div>
+          
+            </div>
 
-        <hr className='border-slate-400 my-6 sm:w-[305px]' />
+
+            <hr className='border-slate-400 my-6 sm:w-[305px]' />
 
         {/* Display the dammy rresume data */}
-        <div className='grid grid-cols-2 sm:flex flex-wrap gap-4'>
+            <div className='grid grid-cols-2 sm:flex flex-wrap gap-4'>
           {allResumes.map((resume, index) => {
             const basecolors = colors[index % colors.length];
             return (
@@ -135,6 +140,19 @@ const Dashboard = () => {
             )
 
           })}
+        </div>
+          </div>
+
+          {/* Hero Image */}
+          <div className="w-full md:w-[38%] lg:w-[40%] shrink-0
+                          flex justify-center md:justify-end items-center md:items-start
+                          md:-mt-12 xl:-mt-20">
+            <img
+              src={heroImage}
+              alt="Resume builder illustration"
+              className="w-full max-w-[450px] h-auto object-contain rounded-2xl"
+            />
+          </div>
         </div>
 
 
